@@ -1,0 +1,13 @@
+obra_id,obra,etapa,orcamento_previsto,custo_realizado,progresso_previsto,progresso_real
+OB01,Edificio Aurora,Fundacao,110000,115000,100,100
+OB01,Edificio Aurora,Estrutura,160000,145000,95,85
+OB01,Edificio Aurora,Instalacoes,90000,50000,70,55
+OB01,Edificio Aurora,Acabamento,60000,20000,40,25
+OB02,Centro Comercial,Fundacao,60000,58000,100,100
+OB02,Centro Comercial,Estrutura,100000,105000,90,75
+OB02,Centro Comercial,Instalacoes,55000,40000,65,60
+OB02,Centro Comercial,Acabamento,45000,20000,35,30
+OB03,Galpao Industrial,Fundacao,45000,45000,100,100
+OB03,Galpao Industrial,Estrutura,65000,55000,85,80
+OB03,Galpao Industrial,Instalacoes,35000,23000,60,50
+OB03,Galpao Industrial,Acabamento,25000,10000,30,20

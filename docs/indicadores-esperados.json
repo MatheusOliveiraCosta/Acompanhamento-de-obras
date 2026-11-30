@@ -1,0 +1,12 @@
+{
+  "total_obras": 3,
+  "orcamento_previsto": 850000.0,
+  "custo_realizado": 686000.0,
+  "saldo_orcamentario": 164000.0,
+  "orcamento_utilizado_pct": 80.71,
+  "progresso_real_pct": 71.94,
+  "progresso_previsto_pct": 79.91,
+  "desvio_progresso_pp": -7.97,
+  "etapas_em_atraso": 6,
+  "etapas_acima_orcamento": 2
+}
