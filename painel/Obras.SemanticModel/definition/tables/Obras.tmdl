@@ -1,0 +1,40 @@
+/// Cadastro das obras.
+table Obras
+	lineageTag: 551b1120-d27f-52d0-a005-2fb8834907a7
+
+	column obra_id
+		dataType: string
+		isHidden
+		isKey
+		lineageTag: e02d3679-de28-5add-9ed6-7c66eeecca28
+		summarizeBy: none
+		sourceColumn: obra_id
+
+		annotation SummarizationSetBy = User
+
+	column Obra
+		dataType: string
+		lineageTag: 1d0ca645-812c-58cc-9cd5-3015b012e0d1
+		summarizeBy: none
+		sourceColumn: obra
+
+		annotation SummarizationSetBy = User
+
+	column Tipo
+		dataType: string
+		lineageTag: 2ecf643f-c4b8-5f21-b517-a829d0effd1e
+		summarizeBy: none
+		sourceColumn: tipo
+
+		annotation SummarizationSetBy = User
+
+	partition Obras = m
+		mode: import
+		source =
+				let
+					Fonte = LerCsv("obras.csv"),
+					Tipos = Table.TransformColumnTypes(Fonte, {{"obra_id", type text}, {"obra", type text}, {"tipo", type text}})
+				in
+					Tipos
+
+	annotation PBI_ResultType = Table

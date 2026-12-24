@@ -1,0 +1,34 @@
+/// Etapas na ordem em que acontecem na obra.
+table Etapas
+	lineageTag: 5515cbd1-b48b-5b6c-884b-4a59fde912c5
+
+	column Etapa
+		dataType: string
+		isKey
+		lineageTag: b3d53e86-083e-53a2-8c6b-354028086079
+		summarizeBy: none
+		sourceColumn: etapa
+		sortByColumn: ordem
+
+		annotation SummarizationSetBy = User
+
+	column ordem
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 6fac7e45-0246-52fe-aac8-0025fd89ee4c
+		summarizeBy: none
+		sourceColumn: ordem
+
+		annotation SummarizationSetBy = User
+
+	partition Etapas = m
+		mode: import
+		source =
+				let
+					Fonte = LerCsv("etapas.csv"),
+					Tipos = Table.TransformColumnTypes(Fonte, {{"etapa", type text}, {"ordem", Int64.Type}})
+				in
+					Tipos
+
+	annotation PBI_ResultType = Table

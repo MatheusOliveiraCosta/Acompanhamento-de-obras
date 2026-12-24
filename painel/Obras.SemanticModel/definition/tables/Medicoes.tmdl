@@ -1,0 +1,316 @@
+/// Medição mensal de cada etapa de cada obra. Custos e progresso são acumulados.
+table Medicoes
+	lineageTag: 71ead875-f0bf-5fd2-ae56-38474b1761a6
+
+	/// Soma do orçamento das etapas no último mês selecionado.
+	measure 'Orçamento Previsto' =
+			VAR UltimoMes = MAX(Medicoes[mes])
+			RETURN
+				CALCULATE(SUM(Medicoes[orcamento_previsto]), Medicoes[mes] = UltimoMes)
+		formatString: "R$" #,##0
+		displayFolder: 1. Dinheiro
+		lineageTag: 0a90cfb8-0b56-58ad-9cf8-785da1c453ce
+
+	/// Gasto acumulado até o último mês selecionado.
+	measure 'Custo Realizado' =
+			VAR UltimoMes = MAX(Medicoes[mes])
+			RETURN
+				CALCULATE(SUM(Medicoes[custo_acumulado]), Medicoes[mes] = UltimoMes)
+		formatString: "R$" #,##0
+		displayFolder: 1. Dinheiro
+		lineageTag: 06554619-b919-533b-8b6b-7b062a114c72
+
+	/// Quanto o acumulado cresceu em relação ao mês anterior.
+	measure 'Custo do Mês' =
+			VAR UltimoMes = MAX(Medicoes[mes])
+			VAR MesAnterior = EDATE(UltimoMes, -1)
+			VAR AcumuladoAnterior =
+				CALCULATE(
+					SUM(Medicoes[custo_acumulado]),
+					REMOVEFILTERS(Calendario),
+					Medicoes[mes] = MesAnterior
+				)
+			RETURN
+				[Custo Realizado] - AcumuladoAnterior
+		formatString: "R$" #,##0
+		displayFolder: 1. Dinheiro
+		lineageTag: 88868ad1-ed3f-5d6c-96ce-d56187f2c90b
+
+	/// Orçamento ainda não gasto. Não é economia: ainda há obra por fazer.
+	measure 'Saldo Orçamentário' = [Orçamento Previsto] - [Custo Realizado]
+		formatString: "R$" #,##0
+		displayFolder: 1. Dinheiro
+		lineageTag: 680eb6de-687d-5bcf-9b1c-6d4fb37aa5c5
+
+	/// Parte do orçamento que já foi gasta.
+	measure 'Orçamento Utilizado %' = DIVIDE([Custo Realizado], [Orçamento Previsto])
+		formatString: 0.0%
+		displayFolder: 1. Dinheiro
+		lineageTag: 2fcb3b65-7cec-5761-80c7-a6e020873f5c
+
+	/// Quanto do orçamento deveria ter virado obra pronta até agora.
+	measure 'Valor Planejado' =
+			VAR UltimoMes = MAX(Medicoes[mes])
+			RETURN
+				CALCULATE(
+					SUMX(Medicoes, Medicoes[orcamento_previsto] * Medicoes[progresso_previsto]),
+					Medicoes[mes] = UltimoMes
+				)
+		formatString: "R$" #,##0
+		displayFolder: 2. Avanço
+		lineageTag: 210580e9-00e5-54e5-b573-324211d752b7
+
+	/// Quanto do orçamento virou obra pronta até agora.
+	measure 'Valor Agregado' =
+			VAR UltimoMes = MAX(Medicoes[mes])
+			RETURN
+				CALCULATE(
+					SUMX(Medicoes, Medicoes[orcamento_previsto] * Medicoes[progresso_real]),
+					Medicoes[mes] = UltimoMes
+				)
+		formatString: "R$" #,##0
+		displayFolder: 2. Avanço
+		lineageTag: 7da61e73-b545-5dcf-95cf-bb8aeec2153e
+
+	/// Avanço previsto. Etapas mais caras pesam mais.
+	measure 'Progresso Previsto %' = DIVIDE([Valor Planejado], [Orçamento Previsto])
+		formatString: 0.0%
+		displayFolder: 2. Avanço
+		lineageTag: bc3028bf-cfb6-5eb2-b20f-a5bb159f2b67
+
+	/// Avanço real. Etapas mais caras pesam mais.
+	measure 'Progresso Real %' = DIVIDE([Valor Agregado], [Orçamento Previsto])
+		formatString: 0.0%
+		displayFolder: 2. Avanço
+		lineageTag: 98c90b30-46ee-5c5f-bd67-5b6fac549a3b
+
+	/// Real menos previsto, em pontos percentuais. Negativo é atraso.
+	measure 'Desvio do Progresso (pp)' = 100 * ([Progresso Real %] - [Progresso Previsto %])
+		formatString: 0.0
+		displayFolder: 2. Avanço
+		lineageTag: b6b850d6-591c-5c76-bf51-057f27cfa20f
+
+	/// Índice de desempenho de custo. Abaixo de 1, a obra gasta mais do que avança.
+	measure IDC = DIVIDE([Valor Agregado], [Custo Realizado])
+		formatString: 0.00
+		displayFolder: 3. Índices
+		lineageTag: 15fabf59-608d-57b0-91e6-bb18e323e9d8
+
+	/// Índice de desempenho de prazo. Abaixo de 1, a obra está atrasada.
+	measure IDP = DIVIDE([Valor Agregado], [Valor Planejado])
+		formatString: 0.00
+		displayFolder: 3. Índices
+		lineageTag: fc25e3e6-d946-5e3f-9f17-eaabeeb2af33
+
+	/// Custo no fim da obra se o ritmo de gasto continuar igual. É estimativa.
+	measure 'Custo Final Estimado' = DIVIDE([Orçamento Previsto], [IDC])
+		formatString: "R$" #,##0
+		displayFolder: 3. Índices
+		lineageTag: a11b2b0a-5cb1-5273-a3aa-71fd4451c745
+
+	/// Estimativa menos orçamento. Positivo é estouro.
+	measure 'Desvio Final Estimado' = [Custo Final Estimado] - [Orçamento Previsto]
+		formatString: "R$" #,##0
+		displayFolder: 3. Índices
+		lineageTag: 4d5a29df-72cc-590f-9fcb-4f4d2e3102b6
+
+	measure 'Total de Obras' = DISTINCTCOUNT(Medicoes[obra_id])
+		formatString: 0
+		displayFolder: 4. Etapas
+		lineageTag: 4a72402b-6b73-5886-9589-beb22ee8b247
+
+	measure 'Total de Etapas' =
+			VAR UltimoMes = MAX(Medicoes[mes])
+			RETURN
+				CALCULATE(COUNTROWS(Medicoes), Medicoes[mes] = UltimoMes)
+		formatString: 0
+		displayFolder: 4. Etapas
+		lineageTag: b4356ba2-50fc-5f96-ad68-3b1284d155fb
+
+	/// Etapas 10 pontos ou mais abaixo do previsto.
+	measure 'Etapas em Atraso' =
+			VAR UltimoMes = MAX(Medicoes[mes])
+			RETURN
+				COALESCE(
+					CALCULATE(COUNTROWS(Medicoes), Medicoes[mes] = UltimoMes, KEEPFILTERS(Medicoes[situacao_etapa] = "Em atraso")),
+					0
+				)
+		formatString: 0
+		displayFolder: 4. Etapas
+		lineageTag: 9e1a3247-751f-5bdf-9a89-b29dc00df4fa
+
+	/// Etapas que já gastaram mais que o orçamento inteiro delas.
+	measure 'Etapas Acima do Orçamento' =
+			VAR UltimoMes = MAX(Medicoes[mes])
+			RETURN
+				COALESCE(
+					CALCULATE(
+						COUNTROWS(FILTER(Medicoes, Medicoes[custo_acumulado] > Medicoes[orcamento_previsto])),
+						Medicoes[mes] = UltimoMes
+					),
+					0
+				)
+		formatString: 0
+		displayFolder: 4. Etapas
+		lineageTag: b8a91172-d701-58c9-a22c-1bce8f6677c5
+
+	/// Situação da etapa no último mês selecionado.
+	measure 'Situação' =
+			VAR UltimoMes = MAX(Medicoes[mes])
+			RETURN
+				CALCULATE(SELECTEDVALUE(Medicoes[situacao_etapa]), Medicoes[mes] = UltimoMes)
+		displayFolder: 4. Etapas
+		lineageTag: 7d2b7c5e-9dca-5dab-9414-b071128816b2
+
+	measure 'Atraso em Etapas' = [Etapas em Atraso] & " de " & [Total de Etapas]
+		displayFolder: 5. Textos
+		lineageTag: 0f07b264-1891-56b0-886f-306aa7c04046
+
+	/// Frase do topo do painel. Muda com os filtros.
+	measure Resumo =
+			VAR Desvio = [Desvio do Progresso (pp)]
+			VAR Estouro = [Desvio Final Estimado]
+			VAR Avanco =
+				SWITCH(
+					TRUE(),
+					ISBLANK(Desvio), "Sem medição para este filtro.",
+					Desvio <= -0.05, "O avanço está " & FORMAT(ABS(Desvio), "0.0", "pt-BR") & " pontos abaixo do previsto.",
+					Desvio >= 0.05, "O avanço está " & FORMAT(Desvio, "0.0", "pt-BR") & " pontos acima do previsto.",
+					"O avanço está igual ao previsto."
+				)
+			VAR Dinheiro =
+				SWITCH(
+					TRUE(),
+					ISBLANK([Custo Final Estimado]), "",
+					Estouro > 0, " Se o ritmo de gasto continuar, o custo final fica R$ " & FORMAT(Estouro, "#,0", "pt-BR") & " acima do orçamento.",
+					" Se o ritmo de gasto continuar, o custo final cabe no orçamento."
+				)
+			RETURN
+				Avanco & Dinheiro
+		displayFolder: 5. Textos
+		lineageTag: 79044f83-df83-574b-8b0a-913a2916d103
+
+	measure 'Cor da Situação' =
+			SWITCH(
+				[Situação],
+				"Em atraso", "#B93A12",
+				"Concluída", "#1B6B71",
+				"#33475B"
+			)
+		isHidden
+		displayFolder: 5. Textos
+		lineageTag: 018ce8eb-3ba7-5427-aa9e-c67be278d585
+
+	measure 'Cor do Custo Final' = IF([Desvio Final Estimado] > 0, "#B93A12", "#1B6B71")
+		isHidden
+		displayFolder: 5. Textos
+		lineageTag: 7b25b398-86b7-53e4-b96c-f0466a7e3e27
+
+	column mes
+		dataType: dateTime
+		isHidden
+		formatString: dd/mm/yyyy
+		lineageTag: 3050332f-a3ea-5522-a058-e6109e9951b0
+		summarizeBy: none
+		sourceColumn: mes
+
+		annotation SummarizationSetBy = User
+
+	column obra_id
+		dataType: string
+		isHidden
+		lineageTag: 58327b2d-bdc3-5598-b900-0a7946ad4ff3
+		summarizeBy: none
+		sourceColumn: obra_id
+
+		annotation SummarizationSetBy = User
+
+	column etapa
+		dataType: string
+		isHidden
+		lineageTag: ab9a741f-b2e2-54ae-bd37-0c3d9592c0cd
+		summarizeBy: none
+		sourceColumn: etapa
+
+		annotation SummarizationSetBy = User
+
+	column orcamento_previsto
+		dataType: decimal
+		isHidden
+		formatString: "R$" #,##0
+		lineageTag: 9b424e12-e702-57f4-bc2a-1258c40fb73a
+		summarizeBy: none
+		sourceColumn: orcamento_previsto
+
+		annotation SummarizationSetBy = User
+
+	column custo_acumulado
+		dataType: decimal
+		isHidden
+		formatString: "R$" #,##0
+		lineageTag: da2a178d-6de5-5fc3-a8f5-14e61806183b
+		summarizeBy: none
+		sourceColumn: custo_acumulado
+
+		annotation SummarizationSetBy = User
+
+	column progresso_previsto
+		dataType: double
+		isHidden
+		formatString: 0%
+		lineageTag: 6a06a9d2-957e-5105-911b-fc5f45b43ee5
+		summarizeBy: none
+		sourceColumn: progresso_previsto
+
+		annotation SummarizationSetBy = User
+
+	column progresso_real
+		dataType: double
+		isHidden
+		formatString: 0%
+		lineageTag: 1afa6892-9560-516a-9673-ab6570acf83b
+		summarizeBy: none
+		sourceColumn: progresso_real
+
+		annotation SummarizationSetBy = User
+
+	column situacao_etapa
+		dataType: string
+		isHidden
+		lineageTag: 595b4ca9-7e43-5dfd-9ae3-d6c3254bcccb
+		summarizeBy: none
+		sourceColumn: situacao_etapa
+
+		annotation SummarizationSetBy = User
+
+	partition Medicoes = m
+		mode: import
+		source =
+				let
+					Fonte = LerCsv("medicoes.csv"),
+					Tipos = Table.TransformColumnTypes(Fonte, {
+						{"mes", type date}, {"obra_id", type text}, {"etapa", type text},
+						{"orcamento_previsto", Currency.Type}, {"custo_acumulado", Currency.Type},
+						{"progresso_previsto", type number}, {"progresso_real", type number}
+					}, "en-US"),
+					Invalidas = Table.SelectRows(Tipos, each
+						[mes] = null or [obra_id] = null or [etapa] = null
+						or [orcamento_previsto] = null or [orcamento_previsto] <= 0
+						or [custo_acumulado] = null or [custo_acumulado] < 0
+						or [progresso_previsto] = null or [progresso_previsto] < 0 or [progresso_previsto] > 100
+						or [progresso_real] = null or [progresso_real] < 0 or [progresso_real] > 100),
+					Validas = if Table.IsEmpty(Invalidas) then Tipos else error "Há medições inválidas em medicoes.csv.",
+					Unicas = if Table.IsDistinct(Validas, {"mes", "obra_id", "etapa"}) then Validas else error "Há medições duplicadas em medicoes.csv.",
+					Fracoes = Table.TransformColumns(Unicas, {
+						{"progresso_previsto", each _ / 100, type number},
+						{"progresso_real", each _ / 100, type number}
+					}),
+					Situacao = Table.AddColumn(Fracoes, "situacao_etapa", each
+						if [progresso_real] >= 1 then "Concluída"
+						else if Number.Round([progresso_previsto] - [progresso_real], 6) >= 0.1 then "Em atraso"
+						else if [progresso_real] = 0 then "Não iniciada"
+						else "Em andamento", type text)
+				in
+					Situacao
+
+	annotation PBI_ResultType = Table

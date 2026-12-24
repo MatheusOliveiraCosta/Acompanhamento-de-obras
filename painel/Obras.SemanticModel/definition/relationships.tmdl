@@ -1,0 +1,11 @@
+relationship 58327b2d-bdc3-5598-b900-0a7946ad4ff3
+	fromColumn: Medicoes.obra_id
+	toColumn: Obras.obra_id
+
+relationship ab9a741f-b2e2-54ae-bd37-0c3d9592c0cd
+	fromColumn: Medicoes.etapa
+	toColumn: Etapas.Etapa
+
+relationship 3050332f-a3ea-5522-a058-e6109e9951b0
+	fromColumn: Medicoes.mes
+	toColumn: Calendario.Data

@@ -1,0 +1,97 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "evolucao_como_ler",
+  "position": {
+    "x": 844,
+    "y": 88,
+    "z": 4000,
+    "height": 320,
+    "width": 412,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Como ler esta página",
+                    "textStyle": {
+                      "fontSize": "12pt",
+                      "color": "#22313F",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Avanço: se a linha real fica abaixo da prevista, a obra está atrasada.",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#22313F"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Índice de custo (IDC): abaixo de 1, a obra gasta mais do que avança.",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#22313F"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Índice de prazo (IDP): abaixo de 1, a obra avança menos do que deveria.",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#22313F"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Exemplo: IDC de 0,89 quer dizer que cada R$ 1,00 gasto virou R$ 0,89 de obra pronta.",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#22313F"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

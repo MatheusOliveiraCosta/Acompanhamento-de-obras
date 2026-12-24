@@ -1,0 +1,275 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "etapas_tabela",
+  "position": {
+    "x": 24,
+    "y": 88,
+    "z": 3000,
+    "height": 608,
+    "width": 1232,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Obras"
+                    }
+                  },
+                  "Property": "Obra"
+                }
+              },
+              "queryRef": "Obras.Obra",
+              "nativeQueryRef": "Obra"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Etapas"
+                    }
+                  },
+                  "Property": "Etapa"
+                }
+              },
+              "queryRef": "Etapas.Etapa",
+              "nativeQueryRef": "Etapa"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medicoes"
+                    }
+                  },
+                  "Property": "Situação"
+                }
+              },
+              "queryRef": "Medicoes.Situação",
+              "nativeQueryRef": "Situação"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medicoes"
+                    }
+                  },
+                  "Property": "Orçamento Previsto"
+                }
+              },
+              "queryRef": "Medicoes.Orçamento Previsto",
+              "nativeQueryRef": "Orçamento",
+              "displayName": "Orçamento"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medicoes"
+                    }
+                  },
+                  "Property": "Custo Realizado"
+                }
+              },
+              "queryRef": "Medicoes.Custo Realizado",
+              "nativeQueryRef": "Custo até agora",
+              "displayName": "Custo até agora"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medicoes"
+                    }
+                  },
+                  "Property": "Orçamento Utilizado %"
+                }
+              },
+              "queryRef": "Medicoes.Orçamento Utilizado %",
+              "nativeQueryRef": "Orçamento usado",
+              "displayName": "Orçamento usado"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medicoes"
+                    }
+                  },
+                  "Property": "Progresso Previsto %"
+                }
+              },
+              "queryRef": "Medicoes.Progresso Previsto %",
+              "nativeQueryRef": "Previsto",
+              "displayName": "Previsto"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medicoes"
+                    }
+                  },
+                  "Property": "Progresso Real %"
+                }
+              },
+              "queryRef": "Medicoes.Progresso Real %",
+              "nativeQueryRef": "Real",
+              "displayName": "Real"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medicoes"
+                    }
+                  },
+                  "Property": "Desvio do Progresso (pp)"
+                }
+              },
+              "queryRef": "Medicoes.Desvio do Progresso (pp)",
+              "nativeQueryRef": "Desvio (pontos)",
+              "displayName": "Desvio (pontos)"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Obras"
+                  }
+                },
+                "Property": "Obra"
+              }
+            },
+            "direction": "Ascending"
+          },
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Etapas"
+                  }
+                },
+                "Property": "Etapa"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "objects": {
+      "grid": [
+        {
+          "properties": {
+            "rowPadding": {
+              "expr": {
+                "Literal": {
+                  "Value": "6D"
+                }
+              }
+            },
+            "textSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medicoes"
+                        }
+                      },
+                      "Property": "Cor da Situação"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 1
+                }
+              }
+            ],
+            "metadata": "Medicoes.Situação"
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Situação, custo e avanço por etapa'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Tabela com a situação, o custo e o avanço de cada etapa'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

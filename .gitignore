@@ -3,3 +3,4 @@ __pycache__/
 .venv/
 **/.pbi/cache.abf
 **/.pbi/localSettings.json
+*.pbix
