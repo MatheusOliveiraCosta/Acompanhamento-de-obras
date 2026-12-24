@@ -1,0 +1,23 @@
+/// Pasta dos arquivos CSV. Aponta para este repositório, então o painel abre sem ajustar caminho.
+expression PastaDados =
+		"https://raw.githubusercontent.com/MatheusOliveiraCosta/Acompanhamento-de-obras/main/data" meta [
+			IsParameterQuery = true,
+			Type = "Text",
+			IsParameterQueryRequired = true
+		]
+	lineageTag: 1fad5d35-6e63-5212-958b-afe0ac7b3c0f
+
+	annotation PBI_ResultType = Text
+
+/// Lê um CSV da pasta de dados, com a primeira linha como cabeçalho.
+expression LerCsv =
+		(arquivo as text) as table =>
+			let
+				Fonte = Web.Contents(PastaDados, [RelativePath = arquivo]),
+				Csv = Csv.Document(Fonte, [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				Cabecalhos = Table.PromoteHeaders(Csv, [PromoteAllScalars = true])
+			in
+				Cabecalhos
+	lineageTag: 902a2e1a-ac55-5bed-9dcf-13b26bf5ddb5
+
+	annotation PBI_ResultType = Function

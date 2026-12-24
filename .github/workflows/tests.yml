@@ -1,7 +1,10 @@
-name: Validacao dos indicadores
-on: [push, pull_request]
+name: Testes
+on:
+  push:
+    branches: [main]
+  pull_request:
 jobs:
-  test:
+  testes:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

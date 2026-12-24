@@ -1,0 +1,45 @@
+/// Um registro por mês com medição.
+table Calendario
+	lineageTag: 6022b006-20d7-5b5c-bc76-0f53db856749
+
+	column Data
+		dataType: dateTime
+		isHidden
+		isKey
+		formatString: dd/mm/yyyy
+		lineageTag: 2c2ac62b-da4e-51ce-812f-f469a04aecad
+		summarizeBy: none
+		sourceColumn: mes
+
+		annotation SummarizationSetBy = User
+
+	column 'Mês'
+		dataType: string
+		lineageTag: 492517a1-b43f-5fa6-9518-6874e30d6086
+		summarizeBy: none
+		sourceColumn: rotulo
+		sortByColumn: Data
+
+		annotation SummarizationSetBy = User
+
+	column Ano
+		dataType: int64
+		formatString: 0
+		lineageTag: 75f59f43-f557-5236-8a91-0fa31c188772
+		summarizeBy: none
+		sourceColumn: ano
+
+		annotation SummarizationSetBy = User
+
+	partition Calendario = m
+		mode: import
+		source =
+				let
+					Nomes = {"jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"},
+					Meses = Table.Distinct(Table.SelectColumns(Medicoes, {"mes"})),
+					Rotulo = Table.AddColumn(Meses, "rotulo", each Nomes{Date.Month([mes]) - 1} & "/" & Text.End(Text.From(Date.Year([mes])), 2), type text),
+					Ano = Table.AddColumn(Rotulo, "ano", each Date.Year([mes]), Int64.Type)
+				in
+					Ano
+
+	annotation PBI_ResultType = Table
