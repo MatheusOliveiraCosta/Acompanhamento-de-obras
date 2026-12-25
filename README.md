@@ -2,9 +2,9 @@
 
 Painel de Power BI que responde três perguntas sobre obras de construção: **o dinheiro vai dar? A obra está no prazo? Quando o problema começou?**
 
-![Prévia da visão geral](docs/previa-visao-geral.png)
+![Visão geral do painel no Power BI](docs/painel-visao-geral.png)
 
-> **Prévia.** A imagem foi desenhada a partir das posições do relatório e dos números calculados em Python. Não é uma captura do Power BI. Os dados são **fictícios** e não representam uma empresa real.
+> Os dados são **fictícios** e não representam uma empresa real.
 
 ## O que o painel mostra
 
@@ -16,7 +16,9 @@ Nos dados de exemplo, três obras somam R$ 850 mil de orçamento. À primeira vi
 | Evolução | Avanço, gasto e índices mês a mês |
 | Etapas | Situação de cada etapa, com as atrasadas em destaque |
 
-![Prévia da evolução mensal](docs/previa-evolucao.png)
+![Evolução mensal no Power BI](docs/painel-evolucao.png)
+
+![Situação de cada etapa no Power BI](docs/painel-etapas.png)
 
 ## Abrir no Power BI
 
@@ -69,7 +71,7 @@ Só precisa do Python, sem instalar nada. Os testes rodam a cada pull request:
 - **Dados:** recusa medição repetida, obra sem cadastro, progresso acima de 100% ou acumulado que diminui.
 - **Painel:** confere se os campos usados existem no modelo e se nenhum visual se sobrepõe ou sai da página.
 
-Os testes não executam DAX nem Power Query. Essa parte se confere no Power BI, comparando com a tabela:
+Os testes não executam DAX nem Power Query. Essa parte foi conferida no Power BI Desktop em 24/12/2026, e os valores bateram com a tabela:
 
 | Indicador, sem filtro | Resultado |
 | --- | ---: |
@@ -88,5 +90,5 @@ Power BI (formato PBIP, com modelo em TMDL e relatório em PBIR), DAX, Power Que
 painel/     projeto do Power BI: modelo, medidas e páginas
 data/       dados fictícios em CSV
 scripts/    conferência das contas e testes
-docs/       prévias e resultados esperados
+docs/       imagens do painel e resultados esperados
 ```
