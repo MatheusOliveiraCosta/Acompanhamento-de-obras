@@ -57,6 +57,15 @@ class TestPainel(unittest.TestCase):
         for tipo, tabela, nome in usados:
             self.assertIn(nome, self.modelo[tabela][tipo], f'{tabela}.{nome}')
 
+    def test_ordenacao_usa_campo_que_esta_no_visual(self):
+        # O Power BI ignora a ordenação por um campo que não aparece no visual.
+        for visuais in self.visuais.values():
+            for v in visuais:
+                consulta = v['visual'].get('query', {})
+                presentes = {c for papel in consulta.get('queryState', {}).values() for c in campos(papel)}
+                for ordem in consulta.get('sortDefinition', {}).get('sort', []):
+                    self.assertLessEqual(set(campos(ordem)), presentes, v['name'])
+
     def test_medidas_citam_campos_que_existem(self):
         medidas = {m for t in self.modelo.values() for m in t['Measure']}
         texto = (MODELO / 'tables' / 'Medicoes.tmdl').read_text(encoding='utf-8').split('\n\tcolumn ')[0]
