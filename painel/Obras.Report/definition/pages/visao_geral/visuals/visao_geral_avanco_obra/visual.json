@@ -69,16 +69,16 @@
         "sort": [
           {
             "field": {
-              "Measure": {
+              "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "Medicoes"
+                    "Entity": "Obras"
                   }
                 },
-                "Property": "Orçamento Previsto"
+                "Property": "Obra"
               }
             },
-            "direction": "Descending"
+            "direction": "Ascending"
           }
         ]
       }

@@ -4,7 +4,6 @@ table Etapas
 
 	column Etapa
 		dataType: string
-		isKey
 		lineageTag: b3d53e86-083e-53a2-8c6b-354028086079
 		summarizeBy: none
 		sourceColumn: etapa

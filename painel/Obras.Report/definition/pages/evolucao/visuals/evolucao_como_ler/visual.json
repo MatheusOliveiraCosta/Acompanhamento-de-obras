@@ -31,10 +31,32 @@
               {
                 "textRuns": [
                   {
+                    "value": " ",
+                    "textStyle": {
+                      "fontSize": "5pt",
+                      "color": "#5A6B7B"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
                     "value": "Avanço: se a linha real fica abaixo da prevista, a obra está atrasada.",
                     "textStyle": {
                       "fontSize": "11pt",
                       "color": "#22313F"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": " ",
+                    "textStyle": {
+                      "fontSize": "5pt",
+                      "color": "#5A6B7B"
                     }
                   }
                 ]
@@ -53,10 +75,32 @@
               {
                 "textRuns": [
                   {
+                    "value": " ",
+                    "textStyle": {
+                      "fontSize": "5pt",
+                      "color": "#5A6B7B"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
                     "value": "Índice de prazo (IDP): abaixo de 1, a obra avança menos do que deveria.",
                     "textStyle": {
                       "fontSize": "11pt",
                       "color": "#22313F"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": " ",
+                    "textStyle": {
+                      "fontSize": "5pt",
+                      "color": "#5A6B7B"
                     }
                   }
                 ]
